@@ -73,3 +73,19 @@ class DecisionTreeClassifier:
         predictions = [self.predict_class(row, self.root) for row in X]
         return np.array(predictions)
 
+class KNN:
+    def __init__(self, k):
+        self.k = k
+    def distance(self, a, b):
+        return np.sqrt(np.sum((b-a)**2))
+    def fit(self, X, y):
+        self.X_train = np.asarray(X, dtype = float)
+        self.y_train = np.asarray(y)
+    def predict_class(self, new_point):
+        distances = [self.distance(point, new_point) for point in self.X_train]
+        k_nearest_idx = np.argsort(distances)[:self.k]
+        k_nearest_label = [self.y_train[i] for i in k_nearest_idx]
+        return Counter(k_nearest_label).most_common(1)[0][0]
+    def predict(self, new_points):
+        predictions = [self.predict_class(new_point) for new_point in new_points]
+        return np.array(predictions)
